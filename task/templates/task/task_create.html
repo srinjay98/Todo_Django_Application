@@ -1,0 +1,11 @@
+<!-- tasks/templates/tasks/task_create.html -->
+{% extends 'task/base.html' %}
+{% block content %}
+  <h2>Create Task</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Create</button>
+    <a href="{% url 'task:task-list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+{% endblock %}
